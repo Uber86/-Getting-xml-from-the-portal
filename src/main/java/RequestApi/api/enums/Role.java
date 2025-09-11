@@ -1,5 +1,8 @@
 package RequestApi.api.enums;
 
+/**
+ * Класс Role представляет роли пользователей на сайте
+ */
 public enum Role {
 
     USER,        // обычный пользователь

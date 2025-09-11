@@ -1,12 +1,17 @@
-package RequestApi.api.config;
+package RequestApi.api.filter;
 
 import RequestApi.api.service.XmlFileService;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-@Component
-@EnableScheduling
+/**
+ *
+ * @Component
+ * @EnableScheduling
+ * Класс в разработке
+ *
+ */
 public class XmlPollingScheduler {
 
     private final XmlFileService xmlFileService;
@@ -17,6 +22,6 @@ public class XmlPollingScheduler {
 
     @Scheduled(fixedRate = 30 * 60 * 1000) // каждые 30 минут
     public void pollNewXmlFiles() {
-        xmlFileService.fetchAndProcessNewXmlFiles();
+
     }
 }

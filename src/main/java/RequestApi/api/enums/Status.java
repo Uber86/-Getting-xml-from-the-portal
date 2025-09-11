@@ -1,5 +1,8 @@
 package RequestApi.api.enums;
 
+/**
+ * Класс Status представляет статус принятого xml файла
+ */
 public enum Status {
 
     NEW,         // новая заявка
