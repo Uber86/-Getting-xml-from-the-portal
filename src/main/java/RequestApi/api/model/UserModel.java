@@ -1,29 +1,32 @@
 package RequestApi.api.model;
 
 import RequestApi.api.enums.Role;
+import RequestApi.api.model.response.GetRequestResponseModel;
 import jakarta.persistence.*;
 
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Класс User, сущность пользователя
- */
 @Entity
-@Table(name= "users")
-public class User {
+@Table(name = "users")
+public class UserModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "client_surname")
     private String clientSurname;
 
+    @Column(name = "client_name")
     private String clientName;
 
+    @Column(name = "client_second_name")
     private String clientSecondName;
 
     private String email;
+
+    private String username;
 
     private String phone;
 
@@ -33,23 +36,22 @@ public class User {
     private Role role;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<XmlFile> xmlFileList;
+    private List<GetRequestResponseModel> getRequestResponseModelList;
 
-    public User() {
+    public UserModel() {
     }
 
-    public User(Long id, String clientSurname, String clientName,
-                String clientSecondName, String email, String phone,
-                String password, Role role, List<XmlFile> xmlFileList) {
+    public UserModel(Long id, String clientSurname, String clientName, String clientSecondName, String email, String username, String phone, String password, Role role, List<GetRequestResponseModel> getRequestResponseModelList) {
         this.id = id;
         this.clientSurname = clientSurname;
         this.clientName = clientName;
         this.clientSecondName = clientSecondName;
         this.email = email;
+        this.username = username;
         this.phone = phone;
         this.password = password;
         this.role = role;
-        this.xmlFileList = xmlFileList;
+        this.getRequestResponseModelList = getRequestResponseModelList;
     }
 
     public Long getId() {
@@ -92,6 +94,14 @@ public class User {
         this.email = email;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     public String getPhone() {
         return phone;
     }
@@ -116,38 +126,39 @@ public class User {
         this.role = role;
     }
 
-    public List<XmlFile> getXmlFileList() {
-        return xmlFileList;
+    public List<GetRequestResponseModel> getGetRequestResponseModelList() {
+        return getRequestResponseModelList;
     }
 
-    public void setXmlFileList(List<XmlFile> xmlFileList) {
-        this.xmlFileList = xmlFileList;
+    public void setGetRequestResponseModelList(List<GetRequestResponseModel> getRequestResponseModelList) {
+        this.getRequestResponseModelList = getRequestResponseModelList;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
-        return Objects.equals(id, user.id) && Objects.equals(clientSurname, user.clientSurname) && Objects.equals(clientName, user.clientName) && Objects.equals(clientSecondName, user.clientSecondName) && Objects.equals(email, user.email) && Objects.equals(phone, user.phone) && Objects.equals(password, user.password) && role == user.role && Objects.equals(xmlFileList, user.xmlFileList);
+        UserModel userModel = (UserModel) o;
+        return Objects.equals(id, userModel.id) && Objects.equals(clientSurname, userModel.clientSurname) && Objects.equals(clientName, userModel.clientName) && Objects.equals(clientSecondName, userModel.clientSecondName) && Objects.equals(email, userModel.email) && Objects.equals(username, userModel.username) && Objects.equals(phone, userModel.phone) && Objects.equals(password, userModel.password) && role == userModel.role && Objects.equals(getRequestResponseModelList, userModel.getRequestResponseModelList);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, clientSurname, clientName, clientSecondName, email, phone, password, role, xmlFileList);
+        return Objects.hash(id, clientSurname, clientName, clientSecondName, email, username, phone, password, role, getRequestResponseModelList);
     }
 
     @Override
     public String toString() {
-        return "User{" +
+        return "UserModel{" +
                 "id=" + id +
                 ", clientSurname='" + clientSurname + '\'' +
                 ", clientName='" + clientName + '\'' +
                 ", clientSecondName='" + clientSecondName + '\'' +
                 ", email='" + email + '\'' +
+                ", username='" + username + '\'' +
                 ", phone='" + phone + '\'' +
                 ", password='" + password + '\'' +
                 ", role=" + role +
-                ", xmlFileList=" + xmlFileList +
+                ", getRequestResponseModelList=" + getRequestResponseModelList +
                 '}';
     }
 }
